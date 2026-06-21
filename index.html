@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tareas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Lista de Tareas</h1>
+
+    <form id="formTarea">
+      <input type="text" id="inputTarea" placeholder="Nueva tarea..." required>
+      <select id="prioridad">
+        <option value="alta">Alta</option>
+        <option value="media" selected>Media</option>
+        <option value="baja">Baja</option>
+      </select>
+      <button type="submit">Agregar</button>
+    </form>
+
+    <div class="filtros">
+      <button class="filtro activo" data-filtro="todas">Todas</button>
+      <button class="filtro" data-filtro="pendientes">Pendientes</button>
+      <button class="filtro" data-filtro="completadas">Completadas</button>
+    </div>
+
+    <ul id="listaTareas"></ul>
+
+    <div class="footer">
+      <span id="contador">0 tareas pendientes</span>
+      <button id="limpiarCompletadas">Limpiar completadas</button>
+    </div>
+  </div>
+
+  <!-- Modal editar -->
+  <div id="modalEditar" class="modal">
+    <div class="modal-contenido">
+      <h2>Editar Tarea</h2>
+      <input type="text" id="editarTexto" placeholder="Texto de la tarea">
+      <select id="editarPrioridad">
+        <option value="alta">Alta</option>
+        <option value="media">Media</option>
+        <option value="baja">Baja</option>
+      </select>
+      <div class="modal-botones">
+        <button id="cancelarEdicion">Cancelar</button>
+        <button id="guardarEdicion">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
